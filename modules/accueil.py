@@ -21,7 +21,7 @@ def graphique(valeurs, unite, mode):
         figure = go.Figure(go.Bar(x=["Comptes rendus", "Factures"], y=valeurs,
                                   marker_color=COULEURS, text=[f"{nombre(x)} {unite}" for x in valeurs],
                                   textposition="outside", hovertemplate="%{x}<br>%{text}<extra></extra>"))
-        figure.update_yaxes(range=[0, max(valeurs) * 1.24], tickformat="~s", title=unite)
+        figure.update_yaxes(range=[0, float(max(valeurs)) * 1.24], tickformat="~s", title=unite)
     figure.update_layout(height=260, margin=dict(l=16, r=16, t=12, b=10),
                          legend=dict(orientation="h", x=.5, xanchor="center", y=-.12),
                          paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
@@ -36,16 +36,17 @@ def afficher(naviguer):
            "BELLANGER CONSTRUCTION  /  PILOTAGE")
     st.subheader("Impact prévisionnel")
     indicateurs = (
-        ("Gains annuels potentiels", f"{nombre(sum(GAINS))} €"),
+        ("Gains annuels bruts", f"{nombre(sum(GAINS))} €"),
         ("Temps économisé par an", f"{nombre(sum(HEURES))} h"),
-        ("ROI potentiel", ROI),
-        ("Retour théorique sur investissement", RETOUR),
+        ("ROI prévisionnel sur 3 ans", ROI),
+        ("Retour depuis le lancement", RETOUR),
     )
     with st.container(key="indicateurs"):
         for colonne, (titre, valeur) in zip(st.columns(4), indicateurs):
             colonne.metric(titre, valeur, label_visibility="collapsed")
             colonne.caption(titre)
-    st.caption("Estimations du scénario réaliste en régime stabilisé, à confirmer lors du pilote.")
+    st.caption("Estimations de la proposition commerciale. Gains et heures en régime stabilisé, "
+               "avec 50 % des gains et des coûts d’exploitation en première année.")
 
     st.subheader("Modules métier")
     descriptions = ("Structurez les notes de visite, validez le compte rendu et exportez-le au format Word.",
@@ -54,7 +55,7 @@ def afficher(naviguer):
         with colonne, st.container(border=True, key=f"carte-module-{i}"):
             st.markdown(f"#### {CAS[i]}")
             st.write(descriptions[i])
-            st.markdown(f"**{nombre(GAINS[i])} €** de gains potentiels · **{nombre(HEURES[i])} h** par an")
+            st.markdown(f"**{nombre(GAINS[i])} €** de gains bruts · **{nombre(HEURES[i])} h** par an")
             st.button(f"Ouvrir · {CAS[i]}", icon=":material/arrow_forward:", width="stretch",
                       on_click=naviguer, args=(CAS[i],))
 
@@ -62,7 +63,7 @@ def afficher(naviguer):
     mode = st.radio("Vue graphique", ("Répartition", "Comparaison"), horizontal=True,
                     label_visibility="collapsed")
     for colonne, (titre, valeurs, unite) in zip(st.columns(2), (
-        ("Gains financiers annuels", GAINS, "€"), ("Heures économisées par an", HEURES, "h")
+        ("Gains financiers annuels bruts", GAINS, "€"), ("Heures économisées par an", HEURES, "h")
     )):
         with colonne, st.container(border=True, key=f"carte-graphique-{titre.split()[0].lower()}"):
             st.markdown(f"#### {titre}")

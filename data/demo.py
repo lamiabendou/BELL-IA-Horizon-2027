@@ -1,8 +1,28 @@
+from decimal import Decimal
+
 CAS = ("Comptes rendus de chantier", "Traitement des factures")
-HEURES = (528, 1176)
-GAINS = (18480, 41160)
-ROI = "210,63 %"
-RETOUR = "2,36 mois"
+# Volume mensuel, durée avant et après en minutes, coût horaire en euros.
+HYPOTHESES = ((100, 45, 18, 35), (500, 10, 3, 30))
+INVESTISSEMENT_HT = 30_000
+EXPLOITATION_ANNUELLE_HT = 6_000
+PART_ANNEE_1 = Decimal("0.50")
+HORIZON_ANNEES = 3
+
+HEURES = tuple(Decimal(volume * 12 * (avant - apres)) / 60
+               for volume, avant, apres, _ in HYPOTHESES)
+GAINS = tuple(heures * cout for heures, (_, _, _, cout) in zip(HEURES, HYPOTHESES))
+
+annees_equivalentes = PART_ANNEE_1 + HORIZON_ANNEES - 1
+gains_cumules = sum(GAINS) * annees_equivalentes
+couts_cumules = INVESTISSEMENT_HT + EXPLOITATION_ANNUELLE_HT * annees_equivalentes
+roi_pourcent = 100 * (gains_cumules - couts_cumules) / couts_cumules
+ROI = f"{roi_pourcent:.2f} %".replace(".", ",")
+
+gain_net_annuel = sum(GAINS) - EXPLOITATION_ANNUELLE_HT
+gain_net_annee_1 = gain_net_annuel * PART_ANNEE_1
+# L’investissement reste partiellement à couvrir après la première année.
+mois_retour = 12 + (INVESTISSEMENT_HT - gain_net_annee_1) / (gain_net_annuel / 12)
+RETOUR = f"≈ {mois_retour:.0f} mois"
 
 CHANTIER = {
     "cr_chantier": "Construction du groupe scolaire Horizon",
