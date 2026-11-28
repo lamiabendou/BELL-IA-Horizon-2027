@@ -1,0 +1,112 @@
+:root {
+  --marine: #002060;
+  --blue: #2563eb;
+  --border: #dde7f4;
+  --muted: #64748b;
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1370px;
+  padding: 3.7rem clamp(1rem, 4vw, 3.75rem) 2.5rem;
+}
+[data-testid="stHeader"] { background: #f5f7fa; }
+[data-testid="stSidebar"] { background: #fff; border-right: 1px solid var(--border); }
+[data-testid="stSidebar"] .stButton button {
+  justify-content: start;
+  text-align: left;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 1px solid transparent;
+}
+[data-testid="stSidebar"] .stButton button[kind="secondary"] { color: #344563; }
+[data-testid="stSidebar"] .stButton button[kind="primary"] { background: #e8f0ff; color: #1648b5; }
+[data-testid="stSidebar"] .stButton button:hover { background: #eef4fc; color: var(--marine); }
+.brand { border-bottom: 1px solid var(--border); padding: .25rem 0 1.7rem; margin-bottom: .85rem; }
+.brand-name { color: var(--marine); font-size: 2.15rem; font-weight: 850; letter-spacing: -.075em; display: block; }
+.brand-name span { color: var(--blue); }
+.brand-sub, .eyebrow {
+  display: block;
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .15em;
+}
+.brand-sub { color: var(--muted); }
+.sidebar-note { margin-top: 1rem; padding: .95rem; background: #f5f8ff; border-radius: 12px; }
+.sidebar-note strong, .sidebar-note small { display: block; margin-top: .45rem; }
+.sidebar-note small { color: var(--muted); }
+.st-key-hero {
+  padding: clamp(1.25rem, 4vw, 2.65rem);
+  border: 1px solid #294d8a;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 100% 0%, #2458b6 0%, transparent 57%),
+              linear-gradient(112deg, #002060, #0d357d);
+  box-shadow: 0 8px 20px rgba(0, 32, 96, .11);
+}
+.st-key-hero .eyebrow { color: #ddebf7; }
+.st-key-hero h1 {
+  color: white;
+  padding: .2rem 0;
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  letter-spacing: -.045em;
+}
+.st-key-hero p { color: #edf4ff; max-width: 650px; margin-bottom: 0; font-size: 1rem; }
+h2, h3, h4 { color: var(--marine); letter-spacing: -.025em; }
+[data-testid="stCaptionContainer"] p { color: var(--muted); }
+[data-testid="stVerticalBlock"][class*="st-key-carte-"] {
+  background: #fff;
+  border-radius: 14px;
+  border-color: var(--border);
+  box-shadow: 0 3px 10px rgba(0, 32, 96, .035);
+}
+[data-testid="stSidebar"] .stButton button { justify-content: flex-start; }
+[data-testid="stSidebar"] .stButton button > div { flex-grow: 0; }
+[data-testid="stCaptionContainer"] { opacity: 1; }
+.st-key-indicateurs [data-testid="stVerticalBlock"] { gap: .35rem; }
+.st-key-indicateurs [data-testid="stColumn"] {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: 13px;
+  min-height: 112px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0,32,96,.045);
+}
+[data-testid="stMetricValue"] {
+  color: var(--marine);
+  font-size: clamp(1.15rem, 2.1vw, 2rem);
+  font-weight: 750;
+}
+.st-key-indicateurs [data-testid="stMetricValue"] > div {
+  white-space: normal;
+}
+.stButton button, .stDownloadButton button { border-radius: 9px; font-weight: 650; }
+.badge {
+  display: inline-block;
+  padding: .21rem .65rem;
+  border-radius: 99px;
+  background: #e7efff;
+  color: #174493;
+  font-size: .76rem;
+  font-weight: 700;
+}
+.badge.success { background: #dcfce7; color: #166534; }
+.badge.pending { background: #fff1d5; color: #92400e; }
+.badge.review { background: #ddebf7; color: #1c4b84; }
+footer { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.7rem; color: var(--muted); font-size: .78rem; }
+footer span { padding: 0 .3em; }
+@media (max-width: 900px) {
+  .st-key-indicateurs [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+  .st-key-indicateurs [data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 94px;
+    padding: .75rem;
+  }
+}
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] { padding-top: 3.4rem; }
+}
